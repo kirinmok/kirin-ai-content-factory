@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIRIN Mok — AI Agent 使用光譜</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --bg: #0d0d0d;
+  --card: #1a1a1a;
+  --border: #2a2a2a;
+  --gold: #f5c842;
+  --green: #00d68f;
+  --orange: #fb923c;
+  --red: #ef4444;
+  --cyan: #22d3ee;
+  --purple: #a855f7;
+  --blue: #4a9eff;
+  --pink: #f472b6;
+  --text: #e8eaed;
+  --dim: #888;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans TC', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 60px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.header h1 {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+.header .subtitle {
+  font-size: 18px;
+  color: var(--dim);
+  margin-top: 8px;
+}
+
+/* ===== SPECTRUM CARDS ===== */
+.spectrum {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  max-width: 1200px;
+  width: 100%;
+  margin-bottom: 32px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 18px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.card-title {
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+.card-agent {
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.card-features {
+  text-align: left;
+  font-size: 12.5px;
+  color: #bbb;
+  line-height: 2;
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+.card-features span {
+  display: block;
+}
+.card-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Card 1 */
+.card:nth-child(1) { border-top: 3px solid var(--dim); }
+.card:nth-child(1) .card-title { color: var(--dim); }
+.card:nth-child(1) .card-badge { background: #333; color: var(--dim); }
+
+/* Card 2 */
+.card:nth-child(2) { border-top: 3px solid var(--cyan); }
+.card:nth-child(2) .card-title { color: var(--cyan); }
+.card:nth-child(2) .card-badge { background: rgba(34,211,238,0.15); color: var(--cyan); }
+
+/* Card 3 */
+.card:nth-child(3) { border-top: 3px solid var(--green); }
+.card:nth-child(3) .card-title { color: var(--green); }
+.card:nth-child(3) .card-badge { background: rgba(0,214,143,0.15); color: var(--green); }
+
+/* Card 4 */
+.card:nth-child(4) { border-top: 3px solid var(--orange); }
+.card:nth-child(4) .card-title { color: var(--orange); }
+.card:nth-child(4) .card-badge { background: rgba(251,146,60,0.15); color: var(--orange); }
+
+/* Card 5 */
+.card:nth-child(5) { border-top: 3px solid var(--gold); }
+.card:nth-child(5) .card-title { color: var(--gold); }
+.card:nth-child(5) .card-badge { background: rgba(245,200,66,0.15); color: var(--gold); }
+
+/* ===== GRADIENT BAR ===== */
+.gradient-section {
+  max-width: 1200px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+.gradient-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.gradient-labels .left { color: var(--dim); }
+.gradient-labels .right { color: var(--gold); }
+.gradient-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #555, var(--cyan), var(--green), var(--orange), var(--gold));
+}
+
+/* ===== METAPHOR ===== */
+.metaphor {
+  max-width: 1200px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(245,200,66,0.08), rgba(245,200,66,0.15));
+  border: 1px solid rgba(245,200,66,0.25);
+  border-radius: 14px;
+  padding: 20px 32px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.metaphor-flow {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.metaphor-desc {
+  font-size: 14px;
+  color: var(--dim);
+}
+
+/* ===== FOOTER QUOTE ===== */
+.footer-quote {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--dim);
+  max-width: 800px;
+  line-height: 1.8;
+}
+.footer-quote .highlight {
+  color: var(--gold);
+  font-weight: 700;
+}
+.footer-name {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* ===== ANIMATION ===== */
+.card, .metaphor, .footer-quote {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.6s forwards;
+}
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.metaphor { animation-delay: 0.7s; }
+.footer-quote { animation-delay: 0.9s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>KIRIN 的 Agent 光譜</h1>
+  <div class="subtitle">不是每個任務都需要完整 Agent，選對角色最重要</div>
+</div>
+
+<div class="spectrum">
+  <!-- Card 1: 手動操作 -->
+  <div class="card">
+    <div class="card-title">手動指令</div>
+    <div class="card-agent">ChatGPT / Gemini<br>單次問答</div>
+    <div class="card-features">
+      <span>📋 查資料、翻譯、摘要</span>
+      <span>🧠 一次性問答</span>
+      <span>✋ 人全程操作</span>
+      <span>📎 無記憶、無串接</span>
+    </div>
+    <div class="card-badge">非 Agent</div>
+  </div>
+
+  <!-- Card 2: 輕量 Agent -->
+  <div class="card">
+    <div class="card-title">☁️ 小芸</div>
+    <div class="card-agent">Claude 網頁版<br>內容創作 · 資料研究</div>
+    <div class="card-features">
+      <span>✍️ 撰寫 FB 貼文</span>
+      <span>🔍 查 LTX-Video / ComfyUI</span>
+      <span>💬 擬留言回覆模板</span>
+      <span>🧠 有上下文但無工具</span>
+    </div>
+    <div class="card-badge">部分符合</div>
+  </div>
+
+  <!-- Card 3: 瀏覽器 Agent -->
+  <div class="card">
+    <div class="card-title">🔌 小C</div>
+    <div class="card-agent">Chrome 外掛<br>瀏覽器操作 · 投遞執行</div>
+    <div class="card-features">
+      <span>📤 FB 發文 / 回留言</span>
+      <span>📝 表單填寫 · 網頁操作</span>
+      <span>🤖 自動串接瀏覽器</span>
+      <span>🔗 依賴人工觸發指令</span>
+    </div>
+    <div class="card-badge">大部分符合</div>
+  </div>
+
+  <!-- Card 4: 桌面 Agent -->
+  <div class="card">
+    <div class="card-title">💎 阿Co</div>
+    <div class="card-agent">Claude Desktop<br>深度分析 · MCP 串接</div>
+    <div class="card-features">
+      <span>📊 長文分析 · 策略討論</span>
+      <span>🔧 MCP 工具串接</span>
+      <span>🗂️ 教案設計對話</span>
+      <span>🌐 可連外部服務</span>
+    </div>
+    <div class="card-badge">Agent 工作流</div>
+  </div>
+
+  <!-- Card 5: 完整 Agent -->
+  <div class="card">
+    <div class="card-title">🐱 小鍵</div>
+    <div class="card-agent">Claude Code CLI<br>+ MCP + Sub-agent + crontab</div>
+    <div class="card-features">
+      <span>⚙️ 系統管理 · Git · 排程</span>
+      <span>🤖 Sub-agent 並行派工</span>
+      <span>📁 讀寫檔案 · Google Drive</span>
+      <span>🧹 自動整理 · 自動日誌</span>
+    </div>
+    <div class="card-badge">完整 Agent</div>
+  </div>
+</div>
+
+<div class="gradient-section">
+  <div class="gradient-labels">
+    <span class="left">👤 人決定流程</span>
+    <span class="right">🤖 AI 決定流程</span>
+  </div>
+  <div class="gradient-bar"></div>
+</div>
+
+<div class="metaphor">
+  <div class="metaphor-flow">問答 → 寫稿 → 投遞 → 策略 → 指揮中心</div>
+  <div class="metaphor-desc">不是每個任務都需要完整 Agent，但你要知道什麼時候該升級</div>
+</div>
+
+<div class="footer-quote">
+  「我有 <span class="highlight">5 個 AI 夥伴</span>，各有名字、各有專長。<br>
+  小芸負責內容、小C 負責投遞、阿Co 負責策略、小鍵負責一切自動化。<br>
+  這不是未來——<span class="highlight">這是我現在的工作方式。</span>」
+  <div class="footer-name">— KIRIN Mok · 大業實驗中學 · 2026.04</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無人機教學駕駛艙 — 大業實驗中學</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --bg: #0b0f14;
+  --card: #141a23;
+  --border: #1e2a38;
+  --gold: #f5c842;
+  --green: #00d68f;
+  --red: #ef4444;
+  --blue: #4a9eff;
+  --cyan: #22d3ee;
+  --orange: #fb923c;
+  --purple: #a855f7;
+  --text: #e8eaed;
+  --dim: #6b7280;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans TC', system-ui, sans-serif;
+  min-height: 100vh;
+  padding: 28px 36px;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.header h1 {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.header .sub {
+  font-size: 16px;
+  color: var(--dim);
+  margin-top: 6px;
+}
+
+/* FILE CARDS */
+.file-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 800px;
+  margin: 0 auto 28px;
+}
+.file-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: var(--card);
+  border-left: 4px solid var(--green);
+  border-radius: 12px;
+  opacity: 0;
+  animation: fadeUp 0.5s forwards;
+}
+.file-card:nth-child(1) { animation-delay: 0.1s; }
+.file-card:nth-child(2) { animation-delay: 0.2s; border-left-color: var(--cyan); }
+.file-card:nth-child(3) { animation-delay: 0.3s; border-left-color: var(--purple); }
+.file-icon { font-size: 32px; }
+.file-info { flex: 1; }
+.file-name { font-size: 18px; font-weight: 700; color: var(--gold); }
+.file-desc { font-size: 13px; color: var(--dim); margin-top: 2px; }
+
+/* STAT ROW */
+.stat-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto 24px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.4s forwards;
+}
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 32px;
+  text-align: center;
+  min-width: 140px;
+}
+.stat-num {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* TAG ROWS */
+.tag-section {
+  max-width: 800px;
+  margin: 0 auto 16px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.5s forwards;
+}
+.tag-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tag-row-label {
+  font-size: 12px;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+.tag {
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid;
+}
+
+/* Bloom colors */
+.tag-bloom-1 { border-color: var(--blue); color: var(--blue); }
+.tag-bloom-2 { border-color: var(--cyan); color: var(--cyan); }
+.tag-bloom-3 { border-color: var(--green); color: var(--green); }
+.tag-bloom-4 { border-color: var(--orange); color: var(--orange); }
+
+/* 遠航核心素養 */
+.tag-core-1 { border-color: var(--gold); color: var(--gold); }
+.tag-core-2 { border-color: var(--purple); color: var(--purple); }
+.tag-core-3 { border-color: var(--cyan); color: var(--cyan); }
+.tag-core-4 { border-color: var(--green); color: var(--green); }
+
+/* VOYAGE MAP */
+.voyage {
+  max-width: 800px;
+  margin: 24px auto 20px;
+  background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(34,211,238,0.08));
+  border: 1px solid rgba(245,200,66,0.2);
+  border-radius: 16px;
+  padding: 24px 32px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.6s forwards;
+}
+.voyage-title {
+  font-size: 14px;
+  color: var(--dim);
+  margin-bottom: 12px;
+}
+.voyage-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.voyage-node {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.voyage-arrow {
+  font-size: 22px;
+  color: var(--gold);
+  margin: 0 8px;
+}
+.v-yr1 { background: rgba(74,158,255,0.15); color: var(--blue); border: 1px solid rgba(74,158,255,0.3); }
+.v-yr2 { background: rgba(245,200,66,0.15); color: var(--gold); border: 1px solid rgba(245,200,66,0.3); }
+.v-yr3 { background: rgba(0,214,143,0.15); color: var(--green); border: 1px solid rgba(0,214,143,0.3); }
+
+.voyage-sub {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 12px;
+}
+
+/* MODULE GRID */
+.modules-section {
+  max-width: 800px;
+  margin: 0 auto 24px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.7s forwards;
+}
+.modules-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.mod-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+.mod-icon { font-size: 28px; margin-bottom: 6px; }
+.mod-name { font-size: 13px; font-weight: 600; }
+.mod-type { font-size: 11px; color: var(--dim); margin-top: 4px; }
+.mod-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.mod-self { background: rgba(74,158,255,0.15); color: var(--blue); }
+.mod-cross { background: rgba(168,85,247,0.15); color: var(--purple); }
+.mod-voyage { background: rgba(0,214,143,0.15); color: var(--green); }
+.mod-collab { background: rgba(245,200,66,0.15); color: var(--gold); }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #444;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.8s forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.file-card, .stat-row, .tag-section, .voyage, .modules-section, .footer {
+  transform: translateY(16px);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🚁 無人機教學駕駛艙</h1>
+  <div class="sub">大業實驗中學 · 三年級遠航課程 · 自主 × 跨域 × 遠航</div>
+</div>
+
+<!-- FILE CARDS -->
+<div class="file-cards">
+  <div class="file-card">
+    <div class="file-icon">📋</div>
+    <div class="file-info">
+      <div class="file-name">教案本體.docx</div>
+      <div class="file-desc">8 模組 × 自主學習設計，含學習單與評量規準</div>
+    </div>
+  </div>
+  <div class="file-card">
+    <div class="file-icon">✅</div>
+    <div class="file-info">
+      <div class="file-name">飛行安全檢核表.docx</div>
+      <div class="file-desc">起飛前 8 項 check + 法規速查 + 安全評分表</div>
+    </div>
+  </div>
+  <div class="file-card">
+    <div class="file-icon">📊</div>
+    <div class="file-info">
+      <div class="file-name">雙向細目表.docx</div>
+      <div class="file-desc">8 模組 × 4 Bloom 層次，含評量配分與題數統計</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stat-row">
+  <div class="stat-box">
+    <div class="stat-num">8</div>
+    <div class="stat-label">課程模組</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">20</div>
+    <div class="stat-label">學生人數</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">3</div>
+    <div class="stat-label">份 Word</div>
+  </div>
+</div>
+
+<!-- BLOOM TAGS -->
+<div class="tag-section">
+  <div class="tag-row-label">Bloom 認知層次配比</div>
+  <div class="tag-row">
+    <span class="tag tag-bloom-1">記憶 10%</span>
+    <span class="tag tag-bloom-2">理解 20%</span>
+    <span class="tag tag-bloom-3">應用 40%</span>
+    <span class="tag tag-bloom-4">分析 30%</span>
+  </div>
+  <div class="tag-row-label">大業遠航核心素養</div>
+  <div class="tag-row">
+    <span class="tag tag-core-1">自主行動</span>
+    <span class="tag tag-core-2">跨域探索</span>
+    <span class="tag tag-core-3">迭代判斷</span>
+    <span class="tag tag-core-4">自我導向</span>
+  </div>
+</div>
+
+<!-- VOYAGE MAP -->
+<div class="voyage">
+  <div class="voyage-title">大業三年遠航路徑 — 無人機課程定位</div>
+  <div class="voyage-flow">
+    <div class="voyage-node v-yr1">一年級<br><span style="font-size:12px;font-weight:400">啟航 · 基礎操作</span></div>
+    <div class="voyage-arrow">→</div>
+    <div class="voyage-node v-yr2">二年級<br><span style="font-size:12px;font-weight:400">跨域 · 應用整合</span></div>
+    <div class="voyage-arrow">→</div>
+    <div class="voyage-node v-yr3">三年級<br><span style="font-size:12px;font-weight:400">遠航 · 自主專題</span></div>
+  </div>
+  <div class="voyage-sub">學生從「被教」到「自學」，從「單科」到「跨域討論」，最終完成自主遠航專題</div>
+</div>
+
+<!-- MODULE GRID -->
+<div class="modules-section">
+  <div class="modules-title">📚 8 大課程模組</div>
+  <div class="module-grid">
+    <div class="mod-card">
+      <div class="mod-icon">📖</div>
+      <div class="mod-name">法規與倫理</div>
+      <div class="mod-type">民航法 · 隱私權</div>
+      <div class="mod-tag mod-self">自學</div>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🌤️</div>
+      <div class="mod-name">飛行原理</div>
+      <div class="mod-type">氣象 · 空氣動力</div>
+      <div class="mod-tag mod-cross">跨域</div>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🎮</div>
+      <div class="mod-name">模擬器訓練</div>
+      <div class="mod-type">虛擬飛行 · 操控</div>
+      <div class="mod-tag mod-self">自學</div>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🛫</div>
+      <div class="mod-name">實機操作</div>
+      <div class="mod-type">起降 · 懸停 · 航線</div>
+      <div class="mod-tag mod-collab">協作</div>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">📸</div>
+      <div class="mod-name">空拍攝影</div>
+      <div class="mod-type">構圖 · 影像處理</div>
+      <div class="mod-tag mod-cross">跨域</div>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🗺️</div>
+      <div class="mod-name">航線規劃</div>
+      <div class="mod-type">GPS · 地理資訊</div>
+      <div class="mod-tag mod-cross">跨域</div>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🏁</div>
+      <div class="mod-name">FPV 穿越</div>
+      <div class="mod-type">競速 · 障礙賽</div>
+      <div class="mod-tag mod-collab">協作</div>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🎬</div>
+      <div class="mod-name">遠航專題</div>
+      <div class="mod-type">團隊空拍紀錄片</div>
+      <div class="mod-tag mod-voyage">遠航</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  🚁 無人機教學駕駛艙 v2.0 — 大業實驗中學 · 自主跨域遠航 — Powered by 小可 × KIRIN Mok
+</div>
+
+</body>
+</html>
